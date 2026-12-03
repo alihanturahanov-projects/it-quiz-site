@@ -4,8 +4,8 @@ exports.handler = async function (event) {
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, body: "Method not allowed" };
   }
-  const token = process.env.BOT_TOKEN;
-  const chatId = process.env.CHAT_ID;
+  const token = process.env.BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.CHAT_ID || process.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) {
     return { statusCode: 500, body: "BOT_TOKEN or CHAT_ID is not set" };
   }

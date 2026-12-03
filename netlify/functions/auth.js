@@ -10,7 +10,9 @@ const LOGIN_RE = /^[A-Za-z0-9_.-]{3,20}$/;
 function json(code, obj) {
   return { statusCode: code, headers: { "Content-Type": "application/json" }, body: JSON.stringify(obj) };
 }
-function secret() { return process.env.SESSION_SECRET || process.env.BOT_TOKEN || ""; }
+function botToken() { return process.env.BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN || ""; }
+function chatId() { return process.env.CHAT_ID || process.env.TELEGRAM_CHAT_ID || ""; }
+function secret() { return process.env.SESSION_SECRET || botToken(); }
 function hmac(body) { return crypto.createHmac("sha256", secret()).update(body).digest("base64url"); }
 function sign(payload) {
   const body = Buffer.from(JSON.stringify(payload)).toString("base64url");
@@ -42,17 +44,17 @@ function checkPassword(pw) {
   return pw.length >= 6 && pw.length <= 100;
 }
 async function telegram(text) {
-  const res = await fetch("https://api.telegram.org/bot" + process.env.BOT_TOKEN + "/sendMessage", {
+  const res = await fetch("https://api.telegram.org/bot" + botToken() + "/sendMessage", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ chat_id: process.env.CHAT_ID, text: text })
+    body: JSON.stringify({ chat_id: chatId(), text: text })
   });
   return res.ok;
 }
 
 exports.handler = async function (event) {
   if (event.httpMethod !== "POST") return json(405, { error: "Method not allowed" });
-  if (!secret()) return json(500, { error: "Server is not configured: set BOT_TOKEN in Netlify." });
+  if (!secret()) return json(500, { error: "Server is not configured: set the bot token in Netlify." });
 
   let d;
   try { d = JSON.parse(event.body || "{}"); }
@@ -117,7 +119,7 @@ exports.handler = async function (event) {
     if (d.action === "forgot") {
       const phone = normPhone(d.phone);
       if (!phone) return json(400, { error: "Enter a valid phone number." });
-      if (!process.env.BOT_TOKEN || !process.env.CHAT_ID) return json(500, { error: "Password reset is not configured." });
+      if (!botToken() || !chatId()) return json(500, { error: "Password reset is not configured." });
 
       const ref = await get("phone:" + phone);
       const user = ref && (await get(ref.key));
