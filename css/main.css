@@ -81,3 +81,26 @@ main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 24px cla
 
 .name-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; color: var(--muted); font-weight: 500; font-size: .95rem; flex-wrap: wrap; }
 .name-row input { font: inherit; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); min-width: 0; flex: 1; max-width: 260px; }
+
+/* Accounts */
+.site-header { flex-wrap: wrap; gap: 10px; }
+.brand-row { display: flex; align-items: center; gap: 12px; }
+.user-chip { background: var(--accent-soft); color: var(--accent); font: 600 .95rem var(--font-body); padding: 5px 14px; border-radius: 999px; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.user-chip[hidden] { display: none; }
+.site-header nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.auth-area { display: inline-flex; gap: 8px; align-items: center; }
+.btn.small { padding: 7px 16px; font-size: .9rem; }
+.site-header nav a.btn, .site-header nav a.btn:hover { color: #fff; }
+.site-header nav a.btn.ghost, .site-header nav a.btn.ghost:hover { color: var(--accent); }
+.auth-card { max-width: 440px; margin: 24px auto; }
+.auth-card h1 { font-size: 2rem; }
+.auth-sub { color: var(--muted); margin: 6px 0 20px; }
+.field { display: grid; gap: 6px; margin-bottom: 16px; font-weight: 500; }
+.field input { font: inherit; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); width: 100%; }
+.field input:focus { outline: none; border-color: var(--accent); background: #fff; }
+.auth-card .btn { width: 100%; margin-top: 4px; }
+.auth-card .error, .auth-card .success { margin: 0 0 14px; }
+.success { background: var(--ok-soft); color: var(--ok); border-radius: 10px; padding: 14px 16px; }
+.error[hidden], .success[hidden], form[hidden] { display: none; }
+.form-links { text-align: center; color: var(--muted); margin: 18px 0 0; font-size: .95rem; }
+.form-links a { color: var(--accent); font-weight: 600; }
