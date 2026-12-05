@@ -9,7 +9,8 @@
   let correct = 0, wrong = 0, skipped = 0;
   const review = document.getElementById("review");
 
-  qs.forEach(function (q, n) {
+  qs.forEach(function (q0, n) {
+    const q = localQ(topic, n);
     const a = data.answers[n];
     let state = "skipped";
     if (a === null || a === undefined) skipped++;
@@ -46,3 +47,5 @@
   document.getElementById("s-time").textContent = fmtTime(data.seconds || 0);
   document.getElementById("retry").href = "quiz.html?topic=" + encodeURIComponent(topic.id);
 })();
+
+window.addEventListener("quizlangchange", function () { location.reload(); });

@@ -20,7 +20,7 @@
   const next = document.getElementById("next");
 
   function render() {
-    const q = qs[i];
+    const q = localQ(topic, i);
     document.getElementById("meta").textContent = "Question " + (i + 1) + " of " + qs.length;
     document.getElementById("question").textContent = q.q;
     document.getElementById("bar").style.width = ((i + 1) / qs.length * 100) + "%";
@@ -42,6 +42,7 @@
   next.addEventListener("click", function () {
     if (i < qs.length - 1) { i++; render(); return; }
     next.disabled = true;
+    active = false;
     let correct = 0, skipped = 0;
     answers.forEach(function (a, n) {
       if (a === null) skipped++;
@@ -67,6 +68,31 @@
     }).catch(function () {});
     const wait = new Promise(function (r) { setTimeout(r, 2500); });
     Promise.race([send, wait]).then(function () { location.href = "result.html"; });
+  });
+
+  window.addEventListener("quizlangchange", function () { render(); });
+
+  // ----- ask before leaving a running test -----
+  var active = true;
+  function askLeave(url) {
+    var go = function () { active = false; location.href = url; };
+    if (window.QuizUI) {
+      window.QuizUI.confirm("End the test?", "If you leave now, your progress will be lost.", "Yes, end the test", "No, continue", go);
+    } else if (window.confirm("End the test?")) go();
+  }
+  // browser Back button: stay on the page and ask
+  history.pushState({ quiz: 1 }, "", location.href);
+  window.addEventListener("popstate", function () {
+    if (!active) return;
+    history.pushState({ quiz: 1 }, "", location.href);
+    askLeave("index.html");
+  });
+  // links in the page (logo, "All topics", ...)
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!active || !a || a.target === "_blank") return;
+    e.preventDefault();
+    askLeave(a.href);
   });
 
   render();

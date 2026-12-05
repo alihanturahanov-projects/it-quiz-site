@@ -52,3 +52,100 @@ const TOPICS = [
     ]
   }
 ];
+
+// Translations of the questions. Each item: [question, options or null (= keep English/code options), explanation]
+const TRANS = {
+  uz: {
+    html: [
+      [`HTML nima degani?`, null, `HTML — HyperText Markup Language, veb-sahifa tuzilmasi uchun standart til.`],
+      [`Qaysi teg eng katta sarlavhani yaratadi?`, null, `<h1> — eng yuqori (eng katta) sarlavha; <h6> — eng kichigi.`],
+      [`Havolaning manzilini qaysi atribut belgilaydi?`, null, `<a href="..."> havola qayerga olib borishini belgilaydi.`],
+      [`Qaysi teg markerli (tartiblanmagan) ro‘yxat yaratadi?`, null, `<ul> — tartiblanmagan ro‘yxat; <ol> — tartiblangan; <li> — ro‘yxat elementi.`],
+      [`Qaysi teg rasm joylaydi?`, null, `<img src="..." alt="..."> rasmni joylaydi.`],
+      [`Brauzer yorlig‘ida (tab) ko‘rinadigan matn qayerdan olinadi?`, [`<h1>`, `<head> ichidagi <title>`, `<meta name="tab">`, `<footer>`], `<head> ichidagi <title> elementi yorliq nomini belgilaydi.`],
+      [`Quyidagilardan qaysi biri semantik element?`, null, `<article> o‘z ma’nosini bildiradi; <div> va <span> esa umumiy elementlar.`],
+      [`Rasm uchun muqobil matnni qaysi atribut beradi?`, null, `alt ekran o‘quvchilar tomonidan o‘qiladi va rasm yuklanmasa ko‘rsatiladi.`]
+    ],
+    css: [
+      [`CSS nima degani?`, null, `CSS — Cascading Style Sheets (kaskadli uslublar jadvali).`],
+      [`id="main" bo‘lgan elementni qaysi selektor tanlaydi?`, null, `# id bo‘yicha, . esa class bo‘yicha tanlaydi.`],
+      [`Qaysi xususiyat matn rangini o‘zgartiradi?`, null, `color matn rangini belgilaydi.`],
+      [`Qaysi e’lon flex konteyner yaratadi?`, null, `display: flex elementni flex konteynerga aylantiradi.`],
+      [`Qaysi xususiyat element chegarasidan tashqarida bo‘sh joy qo‘shadi?`, null, `margin chegaradan tashqarida, padding esa ichkarida.`],
+      [`class="box" bo‘lgan elementlarni qaysi selektor tanlaydi?`, null, `.box shu class’ga ega elementlarni tanlaydi.`],
+      [`box-sizing: border-box nima qiladi?`, [`Chegaralarni olib tashlaydi`, `Kenglikka padding va chegarani qo‘shib hisoblaydi`, `Har bir blokka chegara qo‘shadi`, `Bloklarni kvadrat qiladi`], `border-box bilan width ichiga padding va chegara ham kiradi.`],
+      [`Qaysi birlik ildiz (root) shrift o‘lchamiga nisbatan olinadi?`, null, `rem ildiz (html) elementining shrift o‘lchamiga nisbatan olinadi.`]
+    ],
+    javascript: [
+      [`Qaysi kalit so‘z o‘zgarmas (konstanta) e’lon qiladi?`, null, `const qayta tayinlab bo‘lmaydigan o‘zgaruvchi e’lon qiladi.`],
+      [`typeof null nima qaytaradi?`, null, `Bu JavaScript’ning mashhur tarixiy o‘ziga xosligi.`],
+      [`Qaysi massiv metodi elementni oxiriga qo‘shadi?`, null, `push() oxiriga, unshift() esa boshiga qo‘shadi.`],
+      [`=== nimani tekshiradi?`, [`Faqat qiymatni`, `Faqat turni`, `Qiymat va turni`, `Faqat havolani`], `Qat’iy tenglik ham qiymatni, ham turni solishtiradi.`],
+      [`"5" + 3 natijasi nima?`, [`8`, `"53"`, `NaN`, `Xato`], `+ satr bilan ishlaganda birlashtiradi, natija "53" satri bo‘ladi.`],
+      [`Qaysi metod JSON satrini obyektga aylantiradi?`, null, `JSON.parse() matnni tahlil qiladi; JSON.stringify() esa teskarisini qiladi.`],
+      [`Qaysi metod elementni id bo‘yicha tanlaydi?`, null, `document.getElementById("x") elementni yoki null qaytaradi.`],
+      [`Array.prototype.map() nima qaytaradi?`, [`Birinchi mos keluvchini`, `Son`, `Hech narsa (undefined)`, `Yangi massiv`], `map() har bir elementi o‘zgartirilgan yangi massiv qaytaradi.`]
+    ],
+    python: [
+      [`print(type([])) nimani ko‘rsatadi?`, null, `[] — ro‘yxat (list), shuning uchun turi <class 'list'>.`],
+      [`Bir qatorli izoh qaysi belgi bilan boshlanadi?`, null, `Python’da izohlar # bilan boshlanadi.`],
+      [`len("hello") nima qaytaradi?`, [`4`, `6`, `5`, `Xato`], `Satrda 5 ta belgi bor.`],
+      [`Qaysi kalit so‘z funksiya e’lon qiladi?`, null, `def name(): funksiyani e’lon qiladi.`],
+      [`2 ** 3 nimaga teng?`, null, `** — darajaga ko‘tarish: 2 ning 3-darajasi 8 ga teng.`],
+      [`Quyidagilardan qaysi biri o‘zgarmas (immutable)?`, null, `Tuple yaratilgandan keyin o‘zgartirib bo‘lmaydi.`],
+      [`Qaysi operatorlar istisnolarni (xatolarni) qayta ishlaydi?`, null, `Python try / except (va ixtiyoriy finally) dan foydalanadi.`],
+      [`Qaysi biri lug‘at (dict) yaratadi?`, null, `Jingalak qavslar ichidagi kalit: qiymat juftliklari dict yaratadi.`]
+    ]
+  },
+  ru: {
+    html: [
+      [`Что означает HTML?`, null, `HTML — HyperText Markup Language, стандартный язык для структуры веб-страниц.`],
+      [`Какой тег создаёт самый крупный заголовок?`, null, `<h1> — заголовок верхнего уровня (самый крупный); <h6> — самый мелкий.`],
+      [`Какой атрибут задаёт адрес ссылки?`, null, `<a href="..."> определяет, куда ведёт ссылка.`],
+      [`Какой тег создаёт маркированный (неупорядоченный) список?`, null, `<ul> — неупорядоченный список; <ol> — упорядоченный; <li> — элемент списка.`],
+      [`Какой тег вставляет изображение?`, null, `<img src="..." alt="..."> вставляет изображение.`],
+      [`Откуда берётся текст, отображаемый на вкладке браузера?`, [`<h1>`, `<title> внутри <head>`, `<meta name="tab">`, `<footer>`], `Элемент <title> внутри <head> задаёт заголовок вкладки.`],
+      [`Какой из этих элементов семантический?`, null, `<article> описывает свой смысл; <div> и <span> — универсальные элементы.`],
+      [`Какой атрибут задаёт альтернативный текст изображения?`, null, `alt читают программы экранного доступа, он показывается, если изображение не загрузилось.`]
+    ],
+    css: [
+      [`Что означает CSS?`, null, `CSS — Cascading Style Sheets (каскадные таблицы стилей).`],
+      [`Какой селектор выбирает элемент с id="main"?`, null, `# выбирает по id, . — по классу.`],
+      [`Какое свойство меняет цвет текста?`, null, `color задаёт цвет текста.`],
+      [`Какое объявление создаёт flex-контейнер?`, null, `display: flex превращает элемент во flex-контейнер.`],
+      [`Какое свойство добавляет отступ снаружи границы элемента?`, null, `margin — снаружи границы, padding — внутри.`],
+      [`Какой селектор выбирает class="box"?`, null, `.box выбирает элементы с этим классом.`],
+      [`Что делает box-sizing: border-box?`, [`Убирает границы`, `Включает padding и границу в ширину`, `Добавляет границу каждому блоку`, `Делает блоки квадратными`], `С border-box ширина включает padding и границу.`],
+      [`Какая единица измерения зависит от размера шрифта корневого элемента?`, null, `rem считается от размера шрифта корневого элемента (html).`]
+    ],
+    javascript: [
+      [`Какое ключевое слово объявляет константу?`, null, `const объявляет привязку, которую нельзя переназначить.`],
+      [`Что вернёт typeof null?`, null, `Это известная историческая особенность JavaScript.`],
+      [`Какой метод массива добавляет элемент в конец?`, null, `push() добавляет в конец, unshift() — в начало.`],
+      [`Что проверяет ===?`, [`Только значение`, `Только тип`, `Значение и тип`, `Только ссылку`], `Строгое равенство сравнивает и значение, и тип.`],
+      [`Каков результат "5" + 3?`, [`8`, `"53"`, `NaN`, `Ошибка`], `+ со строкой выполняет конкатенацию, поэтому результат — строка "53".`],
+      [`Какой метод превращает JSON-строку в объект?`, null, `JSON.parse() разбирает текст; JSON.stringify() делает обратное.`],
+      [`Какой метод выбирает элемент по id?`, null, `document.getElementById("x") возвращает элемент или null.`],
+      [`Что возвращает Array.prototype.map()?`, [`Первое совпадение`, `Число`, `Ничего (undefined)`, `Новый массив`], `map() возвращает новый массив, в котором каждый элемент преобразован.`]
+    ],
+    python: [
+      [`Что выведет print(type([]))?`, null, `[] — это список (list), поэтому его тип — <class 'list'>.`],
+      [`Какой символ начинает однострочный комментарий?`, null, `Комментарии в Python начинаются с #.`],
+      [`Что вернёт len("hello")?`, [`4`, `6`, `5`, `Ошибка`], `В строке 5 символов.`],
+      [`Какое ключевое слово объявляет функцию?`, null, `def name(): объявляет функцию.`],
+      [`Чему равно 2 ** 3?`, null, `** — возведение в степень: 2 в степени 3 равно 8.`],
+      [`Какой из этих типов неизменяемый?`, null, `Кортежи (tuple) нельзя изменить после создания.`],
+      [`Какие операторы обрабатывают исключения?`, null, `В Python используются try / except (и при желании finally).`],
+      [`Что создаёт словарь?`, null, `Фигурные скобки с парами ключ: значение создают dict.`]
+    ]
+  }
+};
+
+// Question in the language chosen in Settings (falls back to English).
+function localQ(topic, n) {
+  var q = topic.questions[n];
+  var l = window.QuizUI && window.QuizUI.lang ? window.QuizUI.lang() : "en";
+  var t = TRANS[l] && TRANS[l][topic.id] && TRANS[l][topic.id][n];
+  if (!t) return q;
+  return { q: t[0], options: t[1] || q.options, explain: t[2], answer: q.answer };
+}

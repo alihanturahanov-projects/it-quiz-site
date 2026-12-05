@@ -55,7 +55,9 @@
       "Passwords do not match.": "Parollar mos kelmadi.", "Password changed.": "Parol o‘zgartirildi.",
       "Appearance": "Ko‘rinish", "Log in to change your password.": "Parolni o‘zgartirish uchun tizimga kiring.",
       "Choose an image file.": "Rasm faylini tanlang.", "Invalid image. Choose another photo.": "Rasm yaroqsiz. Boshqa rasm tanlang.",
-      "Current password is wrong.": "Joriy parol noto‘g‘ri.", "Phone": "Telefon"
+      "Current password is wrong.": "Joriy parol noto‘g‘ri.", "Phone": "Telefon",
+      "End the test?": "Testni tugatasizmi?", "If you leave now, your progress will be lost.": "Hozir chiqsangiz, natijangiz saqlanmaydi.",
+      "Yes, end the test": "Ha, tugatish", "No, continue": "Yo‘q, davom etish"
     },
     ru: {
       "All topics": "Все темы", "Login": "Войти", "Register": "Регистрация", "Logout": "Выйти",
@@ -101,7 +103,9 @@
       "Passwords do not match.": "Пароли не совпадают.", "Password changed.": "Пароль изменён.",
       "Appearance": "Внешний вид", "Log in to change your password.": "Войдите, чтобы изменить пароль.",
       "Choose an image file.": "Выберите файл изображения.", "Invalid image. Choose another photo.": "Недопустимое изображение. Выберите другое фото.",
-      "Current password is wrong.": "Текущий пароль неверный.", "Phone": "Телефон"
+      "Current password is wrong.": "Текущий пароль неверный.", "Phone": "Телефон",
+      "End the test?": "Завершить тест?", "If you leave now, your progress will be lost.": "Если выйдете сейчас, прогресс будет потерян.",
+      "Yes, end the test": "Да, завершить", "No, continue": "Нет, продолжить"
     }
   };
   function ruPlural(n) { var a = n % 10, b = n % 100; return a === 1 && b !== 11 ? "вопрос" : (a >= 2 && a <= 4 && (b < 12 || b > 14) ? "вопроса" : "вопросов"); }
@@ -301,6 +305,19 @@
     if (mn && !mn.hidden && !mn.contains(e.target)) mn.hidden = true;
   });
 
+  // Yes/No question. Closing the window (X, Esc, click outside) counts as "No".
+  function confirmDialog(title, text, yesText, noText, onYes) {
+    openModal(title, function (m) {
+      m.appendChild(h("p", "confirm-text", text));
+      var row = h("div", "confirm-row");
+      var no = h("button", "btn ghost", noText), yes = h("button", "btn", yesText);
+      no.type = yes.type = "button";
+      no.addEventListener("click", closeModal);
+      yes.addEventListener("click", function () { closeModal(); onYes(); });
+      row.appendChild(no); row.appendChild(yes); m.appendChild(row);
+    });
+  }
+
   function group(m, title) { var g = h("div", "set-group"); g.appendChild(h("h3", "", title)); m.appendChild(g); return g; }
   function seg(g, opts, cur, onPick) {
     var row = h("div", "seg");
@@ -323,6 +340,7 @@
       var g1 = group(m, "Language");
       seg(g1, [["uz", "O‘zbekcha", 1], ["ru", "Русский", 1], ["en", "English", 1]], lang, function (v) {
         lang = v; wr(LS.lang, v); applyAll();
+        window.dispatchEvent(new Event("quizlangchange"));
       });
 
       var g2 = group(m, "Theme");
@@ -482,7 +500,7 @@
     area.appendChild(btn); area.appendChild(menu);
   }
 
-  window.QuizUI = { renderAccount: renderAccount, openSettings: openSettings, openProfile: openProfile };
+  window.QuizUI = { lang: function () { return lang; }, confirm: confirmDialog, renderAccount: renderAccount, openSettings: openSettings, openProfile: openProfile };
 
   // ================= start =================
   applyLook();
