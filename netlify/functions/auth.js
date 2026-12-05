@@ -238,6 +238,52 @@ exports.handler = async function (event) {
       return json(200, { ok: true });
     }
 
+    // ---------- profile / change password (need a valid session) ----------
+    if (d.action === "profile" || d.action === "update_profile" || d.action === "change_password") {
+      const p = verify(d.token);
+      if (!p || !p.k) return json(401, { error: "Please log in again." });
+      const user = await get(p.k);
+      if (!user) return json(401, { error: "Please log in again." });
+      const view = function (u) {
+        return { login: u.login, name: u.name || "", email: u.email || "", phone: u.phone ? "+" + u.phone : "", avatar: u.avatar || "" };
+      };
+
+      if (d.action === "profile") return json(200, view(user));
+
+      if (d.action === "update_profile") {
+        if (d.name !== undefined) user.name = String(d.name || "").replace(/[<>]/g, "").trim().slice(0, 40);
+        if (d.avatar !== undefined) {
+          const a = String(d.avatar || "");
+          if (!a) delete user.avatar;
+          else if (a.length <= 120000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(a)) user.avatar = a;
+          else return json(400, { error: "Invalid image. Choose another photo." });
+        }
+        await store.setJSON(p.k, user);
+        return json(200, view(user));
+      }
+
+      // change_password
+      const cur = String(d.currentPassword || "");
+      const next = String(d.newPassword || "");
+      if (!checkPassword(next)) return json(400, { error: "Password must be at least 6 characters." });
+      if (user.hash) {
+        const fkey = "pfail:" + user.login.toLowerCase();
+        const f = (await get(fkey)) || { count: 0, until: 0 };
+        if (f.until > Date.now()) return json(429, { error: "Too many attempts. Try again in 10 minutes." });
+        if (!sameHex(hashPw(cur, user.salt), user.hash)) {
+          f.count = (f.count || 0) + 1;
+          if (f.count >= 5) { f.until = Date.now() + 10 * 60 * 1000; f.count = 0; }
+          await store.setJSON(fkey, f);
+          return json(400, { error: "Current password is wrong." });
+        }
+        if (f.count || f.until) await store.delete(fkey);
+      }
+      user.salt = crypto.randomBytes(16).toString("hex");
+      user.hash = hashPw(next, user.salt);
+      await store.setJSON(p.k, user);
+      return json(200, { ok: true });
+    }
+
     return json(400, { error: "Unknown action." });
   } catch (e) {
     if (e instanceof AuthError) return json(e.status, { error: e.message });

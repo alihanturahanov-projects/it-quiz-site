@@ -31,6 +31,7 @@
   function clear() {
     localStorage.removeItem(T);
     localStorage.removeItem(U);
+    localStorage.removeItem("quizProfile");
   }
   function logout() {
     clear();
@@ -47,6 +48,12 @@
   }
 
   function renderHeader(login) {
+    if (window.QuizUI) { window.QuizUI.renderAccount(login, logout); }
+    else renderHeaderOld(login);
+    var note = document.getElementById("login-note");
+    if (note) note.hidden = !!login;
+  }
+  function renderHeaderOld(login) {
     var chip = document.getElementById("user-chip");
     var area = document.getElementById("auth-area");
     if (chip && area) {
