@@ -4,7 +4,8 @@
 <main>
   <section class="panel auth-card">
     <h1>Login</h1>
-    <p class="auth-sub">Welcome back. Enter your login and password.</p>
+    <p class="auth-sub">Log in to take a test.</p>
+    <p class="notice" id="next-note" hidden>Please log in or register to take a test.</p>
     <form id="login-form" novalidate>
       <label class="field">Login<input id="login" type="text" autocomplete="username" maxlength="20" required></label>
       <label class="field">Password<input id="password" type="password" autocomplete="current-password" required></label>
@@ -12,6 +13,10 @@
       <p class="success" id="form-ok" hidden></p>
       <button class="btn" type="submit">Login</button>
     </form>
+    <div class="google-box" id="google-box" hidden>
+      <div class="or"><span>or</span></div>
+      <div id="google-btn"></div>
+    </div>
     <p class="form-links"><a href="forgot.html">Forgot password?</a> &middot; <a href="register.html">Create an account</a></p>
   </section>
 </main>

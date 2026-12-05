@@ -104,3 +104,12 @@ main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 24px cla
 .error[hidden], .success[hidden], form[hidden] { display: none; }
 .form-links { text-align: center; color: var(--muted); margin: 18px 0 0; font-size: .95rem; }
 .form-links a { color: var(--accent); font-weight: 600; }
+
+/* Notices and Google button */
+.notice { background: var(--accent-soft); color: var(--accent); border-radius: 10px; padding: 12px 16px; margin: 0 0 16px; font-weight: 500; }
+.notice[hidden] { display: none; }
+.google-box { margin-top: 20px; }
+.google-box[hidden] { display: none; }
+.or { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: .9rem; margin-bottom: 16px; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+#google-btn { display: flex; justify-content: center; min-height: 44px; }

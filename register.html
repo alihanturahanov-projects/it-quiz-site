@@ -5,14 +5,20 @@
   <section class="panel auth-card">
     <h1>Register</h1>
     <p class="auth-sub">Create a new account.</p>
+    <p class="notice" id="next-note" hidden>Please log in or register to take a test.</p>
     <form id="register-form" novalidate>
       <label class="field">Phone number<input id="phone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67" required></label>
+      <label class="field">Email<input id="email" type="email" autocomplete="email" placeholder="name@example.com" maxlength="100" required></label>
       <label class="field">Login<input id="login" type="text" autocomplete="username" maxlength="20" placeholder="3-20 letters or digits" required></label>
       <label class="field">Password<input id="password" type="password" autocomplete="new-password" placeholder="at least 6 characters" required></label>
       <p class="error" id="form-err" hidden></p>
       <p class="success" id="form-ok" hidden></p>
       <button class="btn" type="submit">Create account</button>
     </form>
+    <div class="google-box" id="google-box" hidden>
+      <div class="or"><span>or</span></div>
+      <div id="google-btn"></div>
+    </div>
     <p class="form-links">Already have an account? <a href="login.html">Login</a></p>
   </section>
 </main>

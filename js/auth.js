@@ -1,8 +1,9 @@
 (function () {
   var API = "/.netlify/functions/auth";
-  var REQUIRE_LOGIN = false; // set to true to force login before taking a quiz
-  var T = "quizToken", U = "quizUser";
+  var REQUIRE_LOGIN = true; // tests need an account
+  var T = "quizToken", U = "quizUser", N = "quizNext";
   var page = location.pathname.split("/").pop() || "index.html";
+  var guarded = REQUIRE_LOGIN && (page === "quiz.html" || page === "result.html");
 
   function call(body) {
     return fetch(API, {
@@ -35,27 +36,37 @@
     clear();
     location.href = "index.html";
   }
+  function toLogin() {
+    try { sessionStorage.setItem(N, page + location.search); } catch (e) {}
+    location.replace("login.html");
+  }
+  function goNext() {
+    var n = null;
+    try { n = sessionStorage.getItem(N); sessionStorage.removeItem(N); } catch (e) {}
+    location.href = n || "index.html";
+  }
 
   function renderHeader(login) {
     var chip = document.getElementById("user-chip");
     var area = document.getElementById("auth-area");
-    if (!chip || !area) return;
-    area.innerHTML = "";
-    if (login) {
-      chip.textContent = login;
-      chip.hidden = false;
-      var out = h("button", "btn ghost small", "Logout");
-      out.type = "button";
-      out.addEventListener("click", logout);
-      area.appendChild(out);
-    } else {
-      chip.hidden = true;
-      var a = h("a", "btn ghost small", "Login"); a.href = "login.html";
-      var b = h("a", "btn small", "Register"); b.href = "register.html";
-      area.appendChild(a); area.appendChild(b);
+    if (chip && area) {
+      area.innerHTML = "";
+      if (login) {
+        chip.textContent = login;
+        chip.hidden = false;
+        var out = h("button", "btn ghost small", "Logout");
+        out.type = "button";
+        out.addEventListener("click", logout);
+        area.appendChild(out);
+      } else {
+        chip.hidden = true;
+        var a = h("a", "btn ghost small", "Login"); a.href = "login.html";
+        var b = h("a", "btn small", "Register"); b.href = "register.html";
+        area.appendChild(a); area.appendChild(b);
+      }
     }
-    var nm = document.getElementById("name");
-    if (nm && login && !nm.value) nm.value = login;
+    var note = document.getElementById("login-note");
+    if (note) note.hidden = !!login;
   }
 
   // ----- form helpers -----
@@ -79,7 +90,7 @@
       msg("form-err", "", false);
       busy(f, true);
       call({ action: "login", login: val("login"), password: val("password") })
-        .then(function (d) { save(d); location.href = "index.html"; })
+        .then(function (d) { save(d); goNext(); })
         .catch(function (e) { msg("form-err", e.message, true); busy(f, false); });
     });
   }
@@ -91,59 +102,75 @@
       ev.preventDefault();
       msg("form-err", "", false);
       busy(f, true);
-      call({ action: "register", phone: val("phone"), login: val("login"), password: val("password") })
-        .then(function (d) { save(d); location.href = "index.html"; })
+      call({ action: "register", phone: val("phone"), email: val("email"), login: val("login"), password: val("password") })
+        .then(function (d) { save(d); goNext(); })
         .catch(function (e) { msg("form-err", e.message, true); busy(f, false); });
     });
   }
 
-  function bindForgot() {
-    var f1 = document.getElementById("forgot-form");
-    var f2 = document.getElementById("reset-form");
-    if (!f1 || !f2) return;
-    var phone = "";
-    f1.addEventListener("submit", function (ev) {
+  function bindReset() {
+    var f = document.getElementById("reset-form");
+    if (!f) return;
+    f.addEventListener("submit", function (ev) {
       ev.preventDefault();
       msg("form-err", "", false); msg("form-ok", "", false);
-      busy(f1, true);
-      phone = val("phone");
-      call({ action: "forgot", phone: phone })
+      busy(f, true);
+      call({ action: "reset", phone: val("phone"), email: val("email"), password: val("newpass") })
         .then(function () {
-          f1.hidden = true; f2.hidden = false;
-          msg("form-ok", "If this phone number is registered, a 6-digit code was sent to the site administrator. Ask the administrator for the code, then enter it below. The code is valid for 10 minutes.", true);
-        })
-        .catch(function (e) { msg("form-err", e.message, true); busy(f1, false); });
-    });
-    f2.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      msg("form-err", "", false);
-      busy(f2, true);
-      call({ action: "reset", phone: phone, code: val("code"), password: val("newpass") })
-        .then(function () {
-          f2.hidden = true;
+          f.hidden = true;
           msg("form-ok", "Password changed. You can log in now.", true);
           var go = document.getElementById("go-login");
           if (go) go.hidden = false;
         })
-        .catch(function (e) { msg("form-err", e.message, true); busy(f2, false); });
+        .catch(function (e) { msg("form-err", e.message, true); busy(f, false); });
     });
+  }
+
+  // ----- Sign in with Google (button appears only when GOOGLE_CLIENT_ID is set in Netlify) -----
+  function initGoogle() {
+    var box = document.getElementById("google-box");
+    var holder = document.getElementById("google-btn");
+    if (!box || !holder) return;
+    call({ action: "config" }).then(function (c) {
+      if (!c.googleClientId) return;
+      var s = document.createElement("script");
+      s.src = "https://accounts.google.com/gsi/client";
+      s.async = true; s.defer = true;
+      s.onload = function () {
+        window.google.accounts.id.initialize({
+          client_id: c.googleClientId,
+          callback: function (resp) {
+            msg("form-err", "", false);
+            call({ action: "google", credential: resp.credential })
+              .then(function (d) { save(d); goNext(); })
+              .catch(function (e) { msg("form-err", e.message, true); });
+          }
+        });
+        window.google.accounts.id.renderButton(holder, {
+          theme: "outline", size: "large", text: "continue_with", shape: "rectangular",
+          width: Math.max(200, Math.min(340, box.clientWidth || 340))
+        });
+        box.hidden = false;
+      };
+      document.head.appendChild(s);
+    }).catch(function () {});
   }
 
   // ----- start -----
   var token = localStorage.getItem(T);
   var cached = localStorage.getItem(U);
 
-  if (REQUIRE_LOGIN && !token && (page === "quiz.html" || page === "result.html")) {
-    location.replace("login.html");
-    return;
-  }
+  if (guarded && !token) { toLogin(); return; }
   if (token && cached && (page === "login.html" || page === "register.html")) {
-    location.replace("index.html");
+    goNext();
     return;
   }
 
   renderHeader(token ? cached : null);
-  bindLogin(); bindRegister(); bindForgot();
+  bindLogin(); bindRegister(); bindReset(); initGoogle();
+
+  var nn = document.getElementById("next-note");
+  if (nn) { try { nn.hidden = !sessionStorage.getItem(N); } catch (e) {} }
 
   if (token) {
     call({ action: "me", token: token }).then(function (d) {
@@ -153,7 +180,7 @@
       if (e.status === 401) {
         clear();
         renderHeader(null);
-        if (REQUIRE_LOGIN && (page === "quiz.html" || page === "result.html")) location.replace("login.html");
+        if (guarded) toLogin();
       }
     });
   }

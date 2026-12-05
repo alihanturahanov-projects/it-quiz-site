@@ -4,18 +4,15 @@
 <main>
   <section class="panel auth-card">
     <h1>Reset password</h1>
-    <p class="auth-sub">Enter the phone number you registered with.</p>
-    <form id="forgot-form" novalidate>
+    <p class="auth-sub">Enter the phone number and email you registered with, and a new password.</p>
+    <form id="reset-form" novalidate>
       <label class="field">Phone number<input id="phone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67" required></label>
-      <button class="btn" type="submit">Send code</button>
-    </form>
-    <form id="reset-form" novalidate hidden>
-      <label class="field">6-digit code<input id="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required></label>
+      <label class="field">Email<input id="email" type="email" autocomplete="email" placeholder="name@example.com" required></label>
       <label class="field">New password<input id="newpass" type="password" autocomplete="new-password" placeholder="at least 6 characters" required></label>
+      <p class="error" id="form-err" hidden></p>
       <button class="btn" type="submit">Change password</button>
     </form>
-    <p class="error" id="form-err" hidden></p>
-      <p class="success" id="form-ok" hidden></p>
+    <p class="success" id="form-ok" hidden></p>
     <p class="form-links"><a id="go-login" href="login.html" hidden>Go to login</a> <span>Back to <a href="login.html">Login</a></span></p>
   </section>
 </main>

@@ -52,7 +52,7 @@
     try { sessionStorage.setItem("quizResult", JSON.stringify(result)); } catch (e) {}
 
     const payload = {
-      name: document.getElementById("name").value,
+      token: localStorage.getItem("quizToken"),
       topic: topic.title,
       total: qs.length,
       correct: correct,
